@@ -1,0 +1,6 @@
+Learnable Burst Quantization (LBQ)
+Copyright 2026 Dewei Bai, Hongxiang Peng, Jiajun Mei, Yang Reng, Hong Qu, and Dawen Xia.
+
+This product includes an AutoAugment training policy derived from the protocol
+used by the public LM-HT SNN implementation. The implementation in this
+repository uses torchvision's public AutoAugment operators.

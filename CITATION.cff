@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use LBQ, please cite this work."
+title: "Learnable Burst Quantization for Expressive and Efficient Spiking Neural Networks"
+type: software
+authors:
+  - family-names: Bai
+    given-names: Dewei
+  - family-names: Peng
+    given-names: Hongxiang
+  - family-names: Mei
+    given-names: Jiajun
+  - family-names: Reng
+    given-names: Yang
+  - family-names: Qu
+    given-names: Hong
+  - family-names: Xia
+    given-names: Dawen
+year: 2026
+license: Apache-2.0
