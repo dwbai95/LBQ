@@ -2,7 +2,7 @@
 
 Official training code for **Learnable Burst Quantization for Expressive and Efficient Spiking Neural Networks**.
 
-LBQ learns a positive, layer-wise membrane-to-burst quantization step, `gamma`, so a short-timestep SNN can adapt its discrete response levels to each layer. This release contains only the paper's main LBQ method with the original ReLSG-ET surrogate.
+LBQ learns a positive, layer-wise membrane-to-burst quantization step, `gamma`, so a short-timestep SNN can adapt its discrete response levels to each layer.
 
 ## What is included
 
