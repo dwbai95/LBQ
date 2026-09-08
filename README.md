@@ -2,7 +2,7 @@
 
 Official training code for **Learnable Burst Quantization for Expressive and Efficient Spiking Neural Networks**.
 
-LBQ learns a positive, layer-wise membrane-to-burst quantization step, `gamma`, so a short-timestep SNN can adapt its discrete response levels to each layer. This release contains the paper's original ReLSG-ET surrogate and the Box-ET ablation baseline. It does not include ReLSG-ET v2.
+LBQ learns a positive, layer-wise membrane-to-burst quantization step, `gamma`, so a short-timestep SNN can adapt its discrete response levels to each layer. This release contains only the paper's main LBQ method with the original ReLSG-ET surrogate.
 
 ## What is included
 
@@ -13,7 +13,7 @@ LBQ learns a positive, layer-wise membrane-to-burst quantization step, `gamma`, 
 - Atomic last/best checkpoints, exact effective-config capture, resume validation, and synthetic smoke tests.
 - Unit tests for LBQ forward states, reset behavior, gamma gradients, and ReLSG-ET.
 
-Research-only artifacts are intentionally excluded: checkpoints, datasets, logs, generated figures, energy reports, private experiment harnesses, and historical/superseded runs.
+Research-only artifacts are intentionally excluded: ablation implementations and configurations, checkpoints, datasets, logs, generated figures, energy reports, private experiment harnesses, and historical/superseded runs.
 
 ## Installation
 
@@ -115,7 +115,7 @@ Resume with the same configuration:
 
 ```bash
 python main.py --config configs/cifar10_resnet20.yaml \
-  --resume outputs/runs/cifar10_resnet20_t2_n5_relsg_et_seed42/checkpoint_last.pth
+  --resume outputs/runs/cifar10_resnet20_t2_n5_seed42/checkpoint_last.pth
 ```
 
 The loader rejects a checkpoint if the effective training configuration differs.
@@ -126,11 +126,10 @@ The loader rejects a checkpoint if the effective training configuration differs.
 |---|---|
 | `n_max` | Maximum emitted burst level, `Nmax` |
 | `gamma_init` | Initial positive quantization step |
-| `learnable_gamma` | Learn one gamma per spiking layer |
 | `alpha` | Spike-triggered soft-reset coefficient |
 | `lambda_tail_init` | ReLSG-ET exponential-tail strength |
-| `learnable_lambda_tail` | Learn the tail strength per layer |
-| `burst_reset_mode` | `subtractive` is the paper equation; `legacy_multiplicative` is compatibility-only |
+
+The released implementation always learns one positive `gamma` and one ReLSG-ET tail strength per spiking layer, uses floor burst quantization, and applies the paper's subtractive reset.
 
 See [docs/TRAINING_PROTOCOL.md](docs/TRAINING_PROTOCOL.md) for the complete protocol table and implementation notes.
 

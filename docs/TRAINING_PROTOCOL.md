@@ -29,8 +29,8 @@ All main configurations use seed 42, automatic mixed precision on CUDA, Softplus
 - CIFAR10-DVS uses the first 90% of each class for training and the remainder for evaluation, matching the upstream experiment loader.
 - DVS128-Gesture uses its official train/test split.
 - Static-image inputs are repeated over the requested simulation horizon. Event inputs preserve their original temporal frame axis.
-- `burst_reset_mode: subtractive` implements `U <- U - alpha * gamma * I(S > 0)`. The compatibility-only multiplicative reset is not used by the supplied main configs.
-- The repository intentionally supports only the manuscript's ReLSG-ET and Box-ET surrogates; ReLSG-ET v2 is not part of this release.
+- The implementation uses the paper's subtractive reset, `U <- U - alpha * gamma * I(S > 0)`.
+- Ablation and compatibility implementations are intentionally excluded from the release.
 
 ## Augmentation implementation
 

@@ -1,20 +1,27 @@
 from pathlib import Path
 
-import pytest
-import torch
+import yaml
 
 from config import load_config
-from model.spike_layer import CustomActivation
 
 
-def test_all_release_configs_use_original_relsg_et():
+def test_all_release_configs_only_expose_main_lbq_protocol():
+    ablation_keys = {
+        "neuron_model",
+        "learnable_gamma",
+        "learnable_dynamics",
+        "gamma_init_mode",
+        "gamma_param",
+        "surrogate",
+        "level_quantizer",
+        "gamma_grad_mode",
+        "gamma_grad_scale",
+        "learnable_lambda_tail",
+        "burst_reset_mode",
+        "limiting_resting",
+    }
     for path in Path("configs").glob("*.yaml"):
         config = load_config(path)
-        assert config["surrogate"] == "relsg_et"
         assert config["n_max"] == 5
-
-
-def test_unknown_surrogate_is_rejected():
-    quantizer = CustomActivation(n=5, scaling=0.5, learnable_scaling=False)
-    with pytest.raises(ValueError, match="Unknown LBQ surrogate"):
-        quantizer(torch.ones(1), surrogate="unsupported")
+        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        assert ablation_keys.isdisjoint(raw)

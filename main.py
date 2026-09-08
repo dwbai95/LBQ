@@ -344,7 +344,7 @@ def main() -> None:
     ).hexdigest()
     default_name = (
         f"{config['dataset'].lower()}_{str(config['architecture']).lower()}_"
-        f"t{config['time_steps']}_n{config['n_max']}_{config['surrogate']}_seed{config['seed']}"
+        f"t{config['time_steps']}_n{config['n_max']}_seed{config['seed']}"
     )
     run_name = str(config["run_name"] or default_name)
     output_root = Path(config["output_dir"]).expanduser().resolve()

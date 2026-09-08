@@ -21,22 +21,10 @@ REQUIRED_KEYS = {
 
 
 DEFAULTS: dict[str, Any] = {
-    "neuron_model": "LBQ",
-    "learnable_gamma": True,
-    "learnable_dynamics": False,
     "beta": 0.85,
     "alpha": 0.85,
     "gamma_init": 0.5,
-    "gamma_init_mode": "manual",
-    "gamma_param": "softplus",
-    "surrogate": "relsg_et",
-    "level_quantizer": "floor",
-    "gamma_grad_mode": "full",
-    "gamma_grad_scale": "none",
     "lambda_tail_init": 0.5,
-    "learnable_lambda_tail": True,
-    "burst_reset_mode": "subtractive",
-    "limiting_resting": False,
     "momentum": 0.9,
     "nesterov": False,
     "weight_decay": 0.0,
@@ -87,10 +75,6 @@ def load_config(path: str | Path) -> dict[str, Any]:
 def _validate(config: dict[str, Any]) -> None:
     if config["dataset"] not in {"CIFAR10", "CIFAR100", "IMAGENET1K", "CIFAR10DVS", "DVS128"}:
         raise ValueError(f"Unsupported dataset: {config['dataset']}")
-    if config["neuron_model"] not in {"LBQ", "Binary", "Ternary"}:
-        raise ValueError(f"Unsupported neuron_model: {config['neuron_model']}")
-    if config["surrogate"] not in {"relsg_et", "box_et"}:
-        raise ValueError(f"Unsupported surrogate: {config['surrogate']}")
     if int(config["n_max"]) < 1:
         raise ValueError("n_max must be positive")
     if int(config["time_steps"]) < 1:
@@ -110,23 +94,10 @@ def apply_overrides(config: dict[str, Any], overrides: dict[str, Any]) -> dict[s
 
 
 def neuron_kwargs(config: dict[str, Any]) -> dict[str, Any]:
-    condition = "Bursting" if config["neuron_model"] == "LBQ" else config["neuron_model"]
     return {
-        "spiking_condition": condition,
         "n_levels": int(config["n_max"]),
-        "trainable": bool(config["learnable_gamma"]),
-        "trainable_dynamics": bool(config["learnable_dynamics"]),
         "beta": float(config["beta"]),
         "beta_spike": float(config["alpha"]),
         "gamma_init": float(config["gamma_init"]),
-        "gamma_init_mode": str(config["gamma_init_mode"]),
-        "gamma_param": str(config["gamma_param"]),
-        "surrogate": str(config["surrogate"]),
-        "burst_rounding": str(config["level_quantizer"]),
-        "gamma_grad_mode": str(config["gamma_grad_mode"]),
-        "gamma_grad_scale": str(config["gamma_grad_scale"]),
         "tail_scale": float(config["lambda_tail_init"]),
-        "trainable_tail_scale": bool(config["learnable_lambda_tail"]),
-        "burst_reset_mode": str(config["burst_reset_mode"]),
-        "limiting_resting": bool(config["limiting_resting"]),
     }
