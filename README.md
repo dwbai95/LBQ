@@ -140,16 +140,3 @@ pip install -r requirements-dev.txt
 pytest -q
 ```
 
-## Citation
-
-```bibtex
-@article{bai2026lbq,
-  title   = {Learnable Burst Quantization for Expressive and Efficient Spiking Neural Networks},
-  author  = {Bai, Dewei and Peng, Hongxiang and Mei, Jiajun and Reng, Yang and Qu, Hong and Xia, Dawen},
-  year    = {2026}
-}
-```
-
-## License
-
-Released under the [Apache License 2.0](LICENSE).
